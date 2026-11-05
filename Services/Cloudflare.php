@@ -42,6 +42,7 @@ class Services_Cloudflare {
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $this->baseURL . $param);
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+        curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4); // Force IPv4 — API tokens are IP-allowlisted on v4 only
         switch($method) {
             
             case 'GET':
