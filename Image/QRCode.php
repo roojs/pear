@@ -101,6 +101,14 @@ class Image_QRCode
      */
     protected $data_string;
 
+    protected $data_length;
+
+    protected $ec;
+
+    protected $rs_block_order_num;
+
+    protected $image_size;
+
     /**
      * output type
      * - return: return raw PHP GD image object
