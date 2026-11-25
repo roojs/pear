@@ -44,6 +44,7 @@ class Document_Excel_Sheet
 {
     var $name;
     var $columnWidths = array();
+    var $columnStyles = array();
     var $cellFile = '';
     var $cellHandle = false;
     var $rowOpen = false;
@@ -72,9 +73,15 @@ class Document_Excel_Sheet
         }
     }
 
-    function setColumnWidth($column, $width)
+    function setColumnWidth($column, $width, $style = '')
     {
         $this->columnWidths[$column] = $width;
+        if ($style !== '') {
+            $this->columnStyles[$column] = $style;
+            if ($this->styles) {
+                $this->styles->index($style);
+            }
+        }
         return $this;
     }
 
@@ -383,6 +390,9 @@ class Document_Excel_Sheet
                 $xml->writeAttribute('max', $n);
                 $xml->writeAttribute('width', $width);
                 $xml->writeAttribute('customWidth', '1');
+                if (!empty($this->columnStyles[$column])) {
+                    $xml->writeAttribute('style', $this->styleIndex($this->columnStyles[$column]));
+                }
                 $xml->endElement();
             }
             $xml->endElement();
