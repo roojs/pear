@@ -1,6 +1,7 @@
 <?php
 class Finance_ISIN_BD extends Finance_ISIN
 {
+    // from https://bet.hu/site/Angol/pages/product-list
     var $map = array(
         '4IG.BD'=>'HU0000167788',
         'ADIDAS.BD'=>'DE000A1EWWW0',
